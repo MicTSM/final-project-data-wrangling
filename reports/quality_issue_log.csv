@@ -1,0 +1,35 @@
+issue_id,category,variables,issue,evidence,rows_affected,classification,proposed_treatment,final_decision,pct_rows
+DQ01,Missing,agent,agent kosong,16340 baris; mayoritas booking Direct/Corporate,16340,Bukan error (memang tanpa agen),Jangan diisi; buat flag has_agent,Dibiarkan kosong + flag,13.686
+DQ02,Missing,company,company kosong,112593 baris (94%); hanya terisi untuk booking perusahaan,112593,Bukan error (memang tanpa perusahaan),Jangan diisi; buat flag has_company,Dibiarkan kosong + flag,94.307
+DQ03,Missing,country,Negara asal kosong,"488 baris, 464 di Resort Hotel",488,Error pencatatan,Isi dengan 'UNK',Diisi 'UNK',0.409
+DQ04,Missing,children,Jumlah anak kosong,"4 baris, semua City Hotel Agustus 2015",4,Error pencatatan,Isi 0 (nilai paling umum),Diisi 0,0.003
+DQ05,Missing tersamar,meal,'Undefined' = tanpa makan,"1.169 baris, semua di Resort Hotel",1169,Beda kode antar hotel,Ganti ke 'SC',Diganti 'SC',0.979
+DQ06,Missing tersamar,"market_segment, distribution_channel",Nilai 'Undefined',2 dan 5 baris,5,Error pencatatan,Ganti ke NaN,Diganti NaN,0.004
+DQ07,Duplikat,semua kolom,Baris identik,31994 baris (26.8%); banyak di segmen Groups; pembatalan 37.0% -> 27.5% jika dihapus,31994,"Tidak pasti, kemungkinan valid (blok kamar grup)",Jangan dihapus; beri flag; analisis sensitivitas,Dipertahankan + flag,26.798
+DQ08,Duplikat,kolom utama booking,Duplikat potensial,6113 baris sama di kolom utama tapi beda adr/status,6113,Valid (kamar berbeda dalam booking sama),Tidak ada,Dipertahankan,5.12
+DQ09,Duplikat,"H1, H2, hotels",hotels.csv berisi ulang H1 + H2,Isi identik (Task A),119390,Redundansi file,Pakai hotels.csv saja,Pakai hotels.csv,100.0
+DQ10,Kategori,kolom teks H1/H2,Spasi tambahan di teks,contoh 'BB       ',40060,Error format,str.strip(),Di-strip,33.554
+DQ11,Kategori,country,Kode tidak standar CN dan TMP,"CN 1.279 baris (CAN tidak ada), TMP 3 baris",1282,Error kode,TMP -> TLS; CN diberi flag (tidak pasti),"TMP diganti, CN di-flag",1.074
+DQ12,Kategori,reserved/assigned_room_type,Kamar diberikan beda dari pesanan,14917 baris,14917,Valid (overbooking/upgrade),Tidak ada; bisa jadi fitur baru,Dipertahankan,12.494
+DQ13,Nilai tidak valid,adr,ADR negatif dan 5400,"-6,38 dan 5400",2,Error asli,Jadikan NaN,Dijadikan NaN,0.002
+DQ14,Nilai tidak valid,"adults, children, babies",Booking tanpa tamu,"180 baris, 155 di antaranya Check-Out",180,Error asli,Hapus baris,Dihapus,0.151
+DQ15,Nilai tidak valid,"children, babies, parkir","Nilai mustahil (10 anak, 9-10 bayi, 8 parkir)",5 baris dengan 1-2 dewasa,5,Error asli (salah ketik),Jadikan NaN,Dijadikan NaN,0.004
+DQ16,Nilai tidak biasa,adults,Dewasa 10-55 dalam 1 booking,"13 baris, semua grup dibatalkan dengan adr 0",13,Valid tapi tidak biasa,Pertahankan + flag,Dipertahankan + flag,0.011
+DQ17,Nilai tidak biasa,adults,Tidak ada dewasa tapi ada anak/bayi,223 baris,223,Valid tapi tidak biasa,Pertahankan + flag,Dipertahankan + flag,0.187
+DQ18,Nilai tidak biasa,stays_*,Total malam = 0,"715 baris, adr selalu 0",715,Valid tapi tidak biasa (day-use),Pertahankan + flag; kecualikan dari analisis ADR,Dipertahankan + flag,0.599
+DQ19,Nilai tidak biasa,adr,ADR = 0 bukan Complementary,587 baris,587,Valid tapi tidak biasa (promo),Pertahankan + flag,Dipertahankan + flag,0.492
+DQ20,Konsistensi,reservation_status_date,Check-Out tapi tanggal status != tanggal pulang,27 baris,26690,Inkonsistensi kecil,Pertahankan + flag,Dipertahankan + flag,22.355
+DQ21,Konsistensi,is_repeated_guest,Tamu berulang tanpa riwayat,590 baris,590,Valid (riwayat di luar periode data),Catat saja,Dipertahankan,0.494
+DQ22,Konsistensi,arrival_date_week_number,Nomor minggu bukan ISO,Konsisten 100% dengan konvensi minggu mulai hari Minggu,0,Bukan error (beda konvensi),Catat konvensinya,Dipertahankan,0.0
+DQ23,Konsistensi (tidak ditemukan),"is_canceled, reservation_status",is_canceled tidak cocok dengan status,0 pelanggaran,0,Isu tidak ada,-,Tidak ada tindakan,0.0
+DQ24,Nilai tidak valid (tidak ditemukan),"lead_time, tanggal",Nilai negatif / pembatalan setelah kedatangan,0 pelanggaran,0,Isu tidak ada,-,Tidak ada tindakan,0.0
+DQ25,Tipe data,"agent, company",ID tersimpan sebagai float,contoh 304.0,119390,Error tipe,Ubah ke kategori/teks,Diubah,100.0
+DQ26,Tipe data,children,Float karena NaN; H1 int vs H2 float,contoh 0.0,119390,Error tipe,Isi NaN lalu ubah ke integer,Diubah,100.0
+DQ27,Tipe data,"reservation_status_date, arrival_date_*",Tanggal berupa teks / dipecah 3 kolom,contoh '01/07/2015',119390,Error tipe,Ubah ke datetime; buat arrival_date,Diubah,100.0
+DQ28,Tipe data,"arrival_date_month, is_canceled, kategori","Bulan teks, biner int, kategori teks",bulan urut alfabet,119390,Error tipe (minor),Ubah ke category/bool,Diubah,100.0
+DQ29,Outlier,adr,ADR ekstrem per hotel x tipe kamar,249 baris (3 x IQR per kelompok),249,Valid tapi tidak biasa,Pertahankan + flag,Dipertahankan + flag,0.209
+DQ30,Outlier,"lead_time, stays, waiting list, previous_*",Nilai hitungan sangat besar,"lead_time 737, malam 69, waiting 391",3148,Valid tapi tidak biasa,Pertahankan,Dipertahankan,2.637
+DQ31,Struktur,H1/H2 vs hotels,"Skema beda (nama kolom, jumlah kolom, NULL, tipe)",CamelCase vs snake_case; 31 vs 32 kolom,119390,Error struktur,Standarkan saat load,Distandarkan,100.0
+DQ32,Struktur,-,Tidak ada primary key,Tidak ada ID booking,119390,Keterbatasan data,Buat booking_id dari nomor baris,booking_id dibuat,100.0
+DQ33,Struktur,arrival_date_*,Tahun tidak lengkap,"2015 Jul-Des, 2017 Jan-Agu",119390,Keterbatasan cakupan,Jangan bandingkan total tahunan,Dicatat,100.0
+DQ34,Struktur,readme.md,Dokumentasi tidak akurat,ISO 3155; reservation_status_date 'double',0,Error dokumentasi,Perbaiki di data dictionary,Diperbaiki,0.0
