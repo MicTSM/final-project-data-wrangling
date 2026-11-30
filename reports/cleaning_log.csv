@@ -1,0 +1,23 @@
+tahap,tindakan,kolom,baris_terdampak,perlakuan,alasan
+C1 Missing,Impute,country,488,Isi dengan kategori 'UNK',Imputasi modus akurasinya < 50% pada eksperimen terkontrol dan membiaskan tingkat pembatalan PRT; hapus baris membuang booking valid
+C2-4a,Structure,booking_id,119390,Tambah booking_id,Tidak ada primary key
+C2-4b,Deduplicate (flag),semua kolom,31994,"Flag is_duplicate, dup_group_size",Tidak terbukti entri ganda; menghapus mengubah statistik Q1-Q3 secara besar
+C2-4b,Deduplicate (flag),kolom utama booking,6836,Flag is_possible_duplicate,"Possible duplicate perlu pengecekan, tidak dihapus otomatis"
+C2-4c,Standardize,meal,1169,'Undefined' -> 'SC',Readme: Undefined/SC = tanpa makan; beda kode antar hotel setelah integrasi
+C2-4c,Standardize,country,3,'TMP' -> 'TLS',Kode ISO lama Timor-Leste diganti kode baru
+C2-4c,Flag,country,1279,'CN' dipertahankan + flag,"Ambigu (CHN ada, CAN tidak ada); tidak ditebak tanpa konfirmasi sumber"
+C2-4c,Correct,"market_segment, distribution_channel",7,'Undefined' -> NaN,"Missing tersamar, bukan kategori asli"
+C2-4d,Convert,"reservation_status_date, arrival_date",119390,Teks/3 kolom -> datetime,Agar bisa operasi tanggal; 0 NaT
+C2-4e,Correct,adr,2,-> NaN,ADR negatif mustahil; 5400 > 10x ADR valid tertinggi (510)
+C2-4e,Correct,"children, babies",3,-> NaN,10 anak / 9-10 bayi untuk 1-2 dewasa mustahil
+C2-4e,Correct,required_car_parking_spaces,2,-> NaN,8 tempat parkir untuk 2 dewasa mustahil
+C2-4e,Remove,"adults, children, babies",180,Hapus baris,Booking tanpa tamu tidak bermakna dan tidak bisa diperbaiki dari data lain
+C2-4f,Impute,children,4,NaN asli -> median (0.0),Hanya 4 baris; median tahan outlier
+C2-4g,Keep + Flag,no_adult,223,Dipertahankan + flag,Valid tapi tidak biasa
+C2-4g,Keep + Flag,large_group,13,Dipertahankan + flag,Valid tapi tidak biasa
+C2-4g,Keep + Flag,zero_nights,645,Dipertahankan + flag,Valid tapi tidak biasa
+C2-4g,Keep + Flag,adr_zero,513,Dipertahankan + flag,Valid tapi tidak biasa
+C2-4g,Keep + Flag,status_date,26638,Dipertahankan + flag,Valid tapi tidak biasa
+C2-4g,Keep + Flag,adr_outlier,253,Dipertahankan + flag,Valid tapi tidak biasa
+C2-4h,Convert,17 kolom,119210,bool / Int64 / string / category,Tipe sesuai makna variabel
+C2-4i,Transform,"total_nights, total_guests, has_agent, has_company, room_changed, revenue",119210,Buat kolom baru,Dibutuhkan untuk Q1-Q3
