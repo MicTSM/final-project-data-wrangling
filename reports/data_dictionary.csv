@@ -1,0 +1,33 @@
+variable,description,expected_values,dtype,n_unique,n_missing,observed_values,type
+hotel,"Nama hotel (Resort Hotel = H1, City Hotel = H2)","Resort Hotel, City Hotel",object,2,0,"City Hotel, Resort Hotel",Kategorikal nominal
+is_canceled,Booking dibatalkan (1) atau tidak (0),0 atau 1,int64,2,0,"min=0, max=1",Biner (0/1)
+lead_time,Hari antara booking dibuat dan tanggal kedatangan,bilangan bulat >= 0,int64,479,0,"min=0, max=737",Numerik diskrit (hitungan/hari)
+arrival_date_year,Tahun kedatangan,2015-2017,int64,3,0,"min=2015, max=2017",Tanggal / waktu
+arrival_date_month,Bulan kedatangan,January - December,object,12,0,"August, July, May, October, April, June, September, March",Kategorikal ordinal
+arrival_date_week_number,Nomor minggu kedatangan,1-53,int64,53,0,"min=1, max=53",Tanggal / waktu
+arrival_date_day_of_month,Tanggal kedatangan,1-31,int64,31,0,"min=1, max=31",Tanggal / waktu
+stays_in_weekend_nights,Jumlah malam Sabtu/Minggu,bilangan bulat >= 0,int64,17,0,"min=0, max=19",Numerik diskrit (hitungan/hari)
+stays_in_week_nights,Jumlah malam Senin-Jumat,bilangan bulat >= 0,int64,35,0,"min=0, max=50",Numerik diskrit (hitungan/hari)
+adults,Jumlah orang dewasa,bilangan bulat >= 0 (biasanya 1-4),int64,14,0,"min=0, max=55",Numerik diskrit (hitungan/hari)
+children,Jumlah anak,bilangan bulat >= 0 (biasanya 0-3),float64,5,4,"min=0.0, max=10.0",Numerik diskrit (hitungan/hari)
+babies,Jumlah bayi,bilangan bulat >= 0 (biasanya 0-2),int64,5,0,"min=0, max=10",Numerik diskrit (hitungan/hari)
+meal,"Paket makan (SC/Undefined = tanpa makan, BB, HB, FB)","SC, Undefined, BB, HB, FB",object,5,0,"BB, HB, SC, Undefined, FB",Kategorikal nominal
+country,Negara asal tamu (kode ISO 3 huruf),"kode 3 huruf, mis. PRT",object,177,488,"PRT, GBR, FRA, ESP, DEU, ITA, IRL, BEL",Kategorikal nominal
+market_segment,"Segmen pasar (TA = travel agent, TO = tour operator)","Online TA, Offline TA/TO, Groups, Direct, Corporate, Complementary, Aviation",object,8,0,"Online TA, Offline TA/TO, Groups, Direct, Corporate, Complementary, Aviation, Undefined",Kategorikal nominal
+distribution_channel,Saluran distribusi booking,"TA/TO, Direct, Corporate, GDS",object,5,0,"TA/TO, Direct, Corporate, GDS, Undefined",Kategorikal nominal
+is_repeated_guest,Tamu berulang (1) atau tidak (0),0 atau 1,int64,2,0,"min=0, max=1",Biner (0/1)
+previous_cancellations,Jumlah pembatalan sebelumnya oleh tamu,bilangan bulat >= 0,int64,15,0,"min=0, max=26",Numerik diskrit (hitungan/hari)
+previous_bookings_not_canceled,Jumlah booking sebelumnya yang tidak dibatalkan,bilangan bulat >= 0,int64,73,0,"min=0, max=72",Numerik diskrit (hitungan/hari)
+reserved_room_type,Kode tipe kamar yang dipesan,kode huruf,object,10,0,"A, D, E, F, G, B, C, H",Kategorikal nominal
+assigned_room_type,Kode tipe kamar yang diberikan,kode huruf,object,12,0,"A, D, E, F, G, C, B, H",Kategorikal nominal
+booking_changes,Jumlah perubahan booking,bilangan bulat >= 0,int64,21,0,"min=0, max=21",Numerik diskrit (hitungan/hari)
+deposit_type,Jenis deposit,"No Deposit, Non Refund, Refundable",object,3,0,"No Deposit, Non Refund, Refundable",Kategorikal nominal
+agent,ID agen perjalanan (makna nilai kosong perlu diperiksa),ID angka atau kosong,float64,333,16340,"min=1.0, max=535.0",Kategorikal ID (identifier)
+company,ID perusahaan (makna nilai kosong perlu diperiksa),ID angka atau kosong,float64,352,112593,"min=6.0, max=543.0",Kategorikal ID (identifier)
+days_in_waiting_list,Hari di daftar tunggu,bilangan bulat >= 0,int64,128,0,"min=0, max=391",Numerik diskrit (hitungan/hari)
+customer_type,Tipe pelanggan,"Contract, Group, Transient, Transient-Party",object,4,0,"Transient, Transient-Party, Contract, Group",Kategorikal nominal
+adr,Average Daily Rate (tarif rata-rata per malam),Numerik; nilai negatif perlu diinvestigasi,float64,8879,0,"min=-6.38, max=5400.0",Numerik kontinu
+required_car_parking_spaces,Jumlah tempat parkir yang diminta,bilangan bulat >= 0 (biasanya 0-3),int64,5,0,"min=0, max=8",Numerik diskrit (hitungan/hari)
+total_of_special_requests,Jumlah permintaan khusus,bilangan bulat >= 0,int64,6,0,"min=0, max=5",Numerik diskrit (hitungan/hari)
+reservation_status,Status akhir booking,"Canceled, Check-Out, No-Show",object,3,0,"Check-Out, Canceled, No-Show",Kategorikal nominal
+reservation_status_date,Tanggal status terakhir,tanggal valid,object,926,0,"2015-10-21, 2015-07-06, 2016-11-25, 2015-01-01, 2016-01-18, 2015-07-02, 2016-12-07, 2015-12-18",Tanggal / waktu
