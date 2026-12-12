@@ -1,23 +1,30 @@
-tahap,tindakan,kolom,baris_terdampak,perlakuan,alasan
-C1 Missing,Impute,country,488,Isi dengan kategori 'UNK',Imputasi modus akurasinya < 50% pada eksperimen terkontrol dan membiaskan tingkat pembatalan PRT; hapus baris membuang booking valid
-C2-4a,Structure,booking_id,119390,Tambah booking_id,Tidak ada primary key
-C2-4b,Deduplicate (flag),semua kolom,31994,"Flag is_duplicate, dup_group_size",Tidak terbukti entri ganda; menghapus mengubah statistik Q1-Q3 secara besar
-C2-4b,Deduplicate (flag),kolom utama booking,6836,Flag is_possible_duplicate,"Possible duplicate perlu pengecekan, tidak dihapus otomatis"
-C2-4c,Standardize,meal,1169,'Undefined' -> 'SC',Readme: Undefined/SC = tanpa makan; beda kode antar hotel setelah integrasi
-C2-4c,Standardize,country,3,'TMP' -> 'TLS',Kode ISO lama Timor-Leste diganti kode baru
-C2-4c,Flag,country,1279,'CN' dipertahankan + flag,"Ambigu (CHN ada, CAN tidak ada); tidak ditebak tanpa konfirmasi sumber"
-C2-4c,Correct,"market_segment, distribution_channel",7,'Undefined' -> NaN,"Missing tersamar, bukan kategori asli"
-C2-4d,Convert,"reservation_status_date, arrival_date",119390,Teks/3 kolom -> datetime,Agar bisa operasi tanggal; 0 NaT
-C2-4e,Correct,adr,2,-> NaN,ADR negatif mustahil; 5400 > 10x ADR valid tertinggi (510)
-C2-4e,Correct,"children, babies",3,-> NaN,10 anak / 9-10 bayi untuk 1-2 dewasa mustahil
-C2-4e,Correct,required_car_parking_spaces,2,-> NaN,8 tempat parkir untuk 2 dewasa mustahil
-C2-4e,Remove,"adults, children, babies",180,Hapus baris,Booking tanpa tamu tidak bermakna dan tidak bisa diperbaiki dari data lain
-C2-4f,Impute,children,4,NaN asli -> median (0.0),Hanya 4 baris; median tahan outlier
-C2-4g,Keep + Flag,no_adult,223,Dipertahankan + flag,Valid tapi tidak biasa
-C2-4g,Keep + Flag,large_group,13,Dipertahankan + flag,Valid tapi tidak biasa
-C2-4g,Keep + Flag,zero_nights,645,Dipertahankan + flag,Valid tapi tidak biasa
-C2-4g,Keep + Flag,adr_zero,513,Dipertahankan + flag,Valid tapi tidak biasa
-C2-4g,Keep + Flag,status_date,26638,Dipertahankan + flag,Valid tapi tidak biasa
-C2-4g,Keep + Flag,adr_outlier,253,Dipertahankan + flag,Valid tapi tidak biasa
-C2-4h,Convert,17 kolom,119210,bool / Int64 / string / category,Tipe sesuai makna variabel
-C2-4i,Transform,"total_nights, total_guests, has_agent, has_company, room_changed, revenue",119210,Buat kolom baru,Dibutuhkan untuk Q1-Q3
+issue_id,tahap,tindakan,kolom,baris_terdampak,perlakuan,alasan
+DQ03,C1 Missing,Impute,country,488,Isi dengan kategori 'UNK',Imputasi modus akurasinya < 50% pada eksperimen terkontrol dan membiaskan tingkat pembatalan PRT; hapus baris membuang booking valid
+DQ04,C1 Missing,Impute,children,4,NaN -> median (0.0),Hanya 4 baris; median tahan terhadap nilai ekstrem dan tetap bilangan bulat
+DQ32,C2-4a,Structure,booking_id,119390,Tambah booking_id (nomor baris),Tidak ada primary key; booking_id dibuat sebelum ada baris yang dihapus agar setiap baris bisa dilacak ke data mentah
+DQ07,C2-4b,Deduplicate (flag),semua kolom,31994,"Flag is_duplicate, dup_group_size","Tidak terbukti entri ganda (pola blok kamar grup); menghapus mengubah tingkat pembatalan 37% -> 27,5%"
+DQ08,C2-4b,Deduplicate (flag),kolom utama booking,6113,Flag is_possible_duplicate,"Bisa kamar berbeda dalam booking yang sama atau entri ganda; perlu pengecekan, tidak dihapus otomatis"
+DQ05,C2-4c,Standardize,meal,1169,'Undefined' -> 'SC',"Readme: Undefined/SC = tanpa makan; Undefined hanya dipakai Resort Hotel, SC hanya dipakai City Hotel"
+DQ11,C2-4c,Standardize,country,3,'TMP' -> 'TLS',TMP adalah kode ISO lama Timor-Leste; kode resmi sekarang TLS
+DQ11,C2-4c,Flag,country,1279,'CN' dipertahankan + flag,"Ambigu: CHN (China) sudah ada dan CAN (Kanada) tidak ada, jadi CN kemungkinan Kanada, tetapi tidak ditebak tanpa konfirmasi sumber"
+DQ06,C2-4c,Correct,"market_segment, distribution_channel",7,'Undefined' -> NaN,Bukan kategori di readme; hanya 7 sel sehingga diperlakukan sebagai missing tersamar
+DQ27,C2-4d,Convert,"reservation_status_date, arrival_date",119390,Teks/3 kolom -> datetime (dari Task A),Tanggal perlu bertipe datetime untuk menghitung lama menginap dan pola musiman (Q2); 0 NaT
+DQ13,C2-4e,Correct,adr,2,-> NaN,ADR negatif mustahil; 5400 > 10x ADR valid tertinggi (510)
+DQ15,C2-4e,Correct,"children, babies",3,-> NaN,10 anak / 9-10 bayi untuk 1-2 dewasa mustahil; nilai asli tidak bisa ditebak
+DQ15,C2-4e,Correct,required_car_parking_spaces,2,-> NaN,8 tempat parkir untuk 2 dewasa mustahil; nilai asli tidak bisa ditebak
+DQ14,C2-4e,Remove,"adults, children, babies",180,Hapus baris,"Booking tanpa tamu tidak bermakna dan tidak bisa diperbaiki dari kolom lain; hanya 0,15% baris"
+DQ17,C2-4g,Keep + Flag,no_adult,223,Dipertahankan + flag,"Ada anak/bayi tanpa dewasa tercatat; kemungkinan dewasa tidak diinput, tetapi tidak bisa dibuktikan sehingga tidak diubah"
+DQ16,C2-4g,Keep + Flag,large_group,13,Dipertahankan + flag,"Semua booking Group yang dibatalkan dengan ADR 0 (blok kamar grup); tidak memengaruhi revenue, jadi bukan salah ketik yang perlu dikoreksi"
+DQ18,C2-4g,Keep + Flag,zero_nights,645,Dipertahankan + flag,"Day-use (datang dan pergi di hari yang sama) dengan ADR selalu 0; valid, tetapi dikecualikan dari analisis ADR (Q2)"
+DQ19,C2-4g,Keep + Flag,adr_zero,513,Dipertahankan + flag,ADR 0 di luar segmen Complementary (promo/komplimen yang tidak tercatat); dikecualikan dari analisis ADR
+DQ20,C2-4g,Keep + Flag,status_date,26,Dipertahankan + flag,"Tanggal status 1-14 hari sebelum rencana pulang, sesuai pola check-out lebih awal; tidak bisa dikoreksi tanpa data asli"
+DQ29,C2-4g,Keep + Flag,adr_outlier,249,Dipertahankan + flag,Harga ekstrem dalam hotel x tipe kamar yang sama (musim puncak/kamar khusus); masih mungkin benar sehingga tidak diubah
+DQ28,C2-4h,Convert,"is_canceled, is_repeated_guest",119210,int -> bool,Hanya bernilai 0/1
+DQ26,C2-4h,Convert,"children, babies, required_car_parking_spaces",119210,float -> Int64,Hitungan harus bilangan bulat; Int64 tetap bisa menyimpan NaN
+DQ25,C2-4h,Convert,"agent, company",119210,float -> string,"ID, bukan angka; tidak boleh dihitung"
+DQ28,C2-4h,Convert,"hotel, meal, country, market_segment, distribution_channel, reserved_room_type, assigned_room_type, deposit_type, customer_type, reservation_status",119210,teks -> category,Nilai unik sedikit dan berulang; hemat memori
+DQ28,C2-4h,Convert,arrival_date_month,119210,teks -> ordered category,"Agar urut Januari-Desember, bukan alfabet"
+-,C2-4i,Transform,"total_nights, total_guests",119210,Buat kolom baru,Lama menginap dan jumlah tamu dipakai di Q1-Q3 dan di aturan validasi
+"DQ01, DQ02",C2-4i,Transform,"has_agent, has_company",119210,Buat kolom baru,Kosong di agent/company bermakna (tanpa agen / bukan perusahaan); flag membuat makna itu eksplisit tanpa mengisi ID palsu
+DQ12,C2-4i,Transform,room_changed,119210,Buat kolom baru,Kamar beda dari pesanan itu valid (upgrade/overbooking) dan bisa berhubungan dengan pembatalan (Q1)
+-,C2-4i,Transform,revenue,119210,Buat kolom baru,"Estimasi pendapatan kamar untuk Q3 = adr x total_nights, hanya booking Check-Out"
