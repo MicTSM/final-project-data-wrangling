@@ -1,0 +1,28 @@
+analisis,ringkasan,kelompok,keputusan_A,keputusan_B,selisih
+1. Duplikat,Q1 batal (%),City Hotel,41.79,30.1,-11.69
+1. Duplikat,Q1 batal (%),Resort Hotel,27.77,23.48,-4.28
+1. Duplikat,Q1 batal (%),0-7,9.6,8.42,-1.18
+1. Duplikat,Q1 batal (%),8-30,27.89,25.39,-2.5
+1. Duplikat,Q1 batal (%),31-90,37.73,32.04,-5.69
+1. Duplikat,Q1 batal (%),91-180,44.74,35.01,-9.73
+1. Duplikat,Q1 batal (%),181-365,55.46,39.69,-15.77
+1. Duplikat,Q1 batal (%),>365,67.65,40.78,-26.87
+1. Duplikat,Q2 median ADR,City Hotel,100.3,104.0,3.7
+1. Duplikat,Q2 median ADR,Resort Hotel,74.0,75.0,1.0
+1. Duplikat,Q3 porsi revenue (%),Aviation,0.27,0.3,0.03
+1. Duplikat,Q3 porsi revenue (%),Complementary,0.02,0.02,0.0
+1. Duplikat,Q3 porsi revenue (%),Corporate,2.22,2.11,-0.12
+1. Duplikat,Q3 porsi revenue (%),Direct,15.77,17.09,1.32
+1. Duplikat,Q3 porsi revenue (%),Groups,7.19,4.02,-3.17
+1. Duplikat,Q3 porsi revenue (%),Offline TA/TO,21.78,20.01,-1.77
+1. Duplikat,Q3 porsi revenue (%),Online TA,52.75,56.46,3.71
+2. ADR = 0,Q2 median ADR,City Hotel,100.3,100.0,-0.3
+2. ADR = 0,Q2 median ADR,Resort Hotel,74.0,72.0,-2.0
+2. ADR = 0,Q2 median ADR,City Hotel | Winter,81.0,80.3,-0.7
+2. ADR = 0,Q2 median ADR,City Hotel | Spring,103.87,102.6,-1.27
+2. ADR = 0,Q2 median ADR,City Hotel | Summer,114.3,112.67,-1.63
+2. ADR = 0,Q2 median ADR,City Hotel | Autumn,98.5,96.9,-1.6
+2. ADR = 0,Q2 median ADR,Resort Hotel | Winter,50.0,48.02,-1.98
+2. ADR = 0,Q2 median ADR,Resort Hotel | Spring,66.0,66.0,0.0
+2. ADR = 0,Q2 median ADR,Resort Hotel | Summer,148.6,146.67,-1.93
+2. ADR = 0,Q2 median ADR,Resort Hotel | Autumn,62.88,61.59,-1.29

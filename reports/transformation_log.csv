@@ -7,5 +7,5 @@ C3-3,Filtering,subset menginap,Check-Out & ADR > 0 & ADR tidak kosong -> 73388 b
 C3-4,Grouping & aggregation,tabel_batal,groupby hotel x lead_time_group / deposit_type -> jumlah & % batal,Q1: pembatalan per kelompok lead time dan jenis deposit
 C3-4,Grouping & aggregation,"adr_bulan, adr_musim",groupby hotel x bulan / musim -> median ADR,Q2: median dipakai karena ADR miring ke kanan dan outlier dipertahankan
 C3-4,Grouping & aggregation,"rev_segmen, rev_saluran",groupby segmen / saluran -> total revenue,Q3: kontribusi pendapatan per segmen dan saluran
-C3-5,Reshaping,"adr_pivot, adr_panjang","pivot bulan x hotel (+ selisih), lalu melt kembali",Tabel lebar untuk membandingkan hotel per bulan (Q2); bentuk panjang untuk grafik; nilai dicek identik
+C3-5,Reshaping,adr_pivot,pivot bulan x hotel (+ kolom selisih Resort - City),Q2: tabel lebar memudahkan membandingkan kedua hotel di bulan yang sama
 C3-6,Sorting & ranking,tabel_revenue,"urutkan revenue menurun, rank (1 = terbesar), porsi %",Q3: segmen dan saluran mana yang paling besar menyumbang pendapatan

@@ -1,0 +1,5 @@
+tahap,operasi,kolom_atau_tabel,perlakuan,alasan
+C4-1,Tabel turunan,daily_demand,groupby hotel x arrival_date dari semua booking -> 1586 baris,"Permintaan harian (booking, batal, checkout); booking batal tetap bagian dari permintaan"
+C4-2,Tabel turunan,daily_price,groupby hotel x arrival_date dari subset menginap -> 1578 baris,Harga harian (median ADR) hanya dari booking yang benar-benar membayar
+C4-3,Merge 1,daily_summary,"daily_demand + daily_price (left, one_to_one) -> 1586 baris",Menyatukan permintaan dan harga per hari untuk Q2; 8 hari tanpa booking membayar dibiarkan kosong
+C4-4,Merge 2,"daily_checkout, daily_adr_median","daily_summary -> data utama (left, many_to_one, hotel + arrival_date)",Setiap booking mendapat konteks permintaan dan harga di hari kedatangannya; baris tetap 119.210
