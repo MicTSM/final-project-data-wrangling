@@ -1,0 +1,11 @@
+tahap,operasi,kolom_atau_tabel,perlakuan,alasan
+C3-1,Date/time,booking_date,arrival_date - lead_time (hari),Tanggal pemesanan tidak ada di data; diperlukan untuk melihat kapan tamu memesan
+C3-1,Date/time,"arrival_weekday, arrival_month_num",Ambil hari dan nomor bulan dari arrival_date,Pola hari kedatangan; nomor bulan untuk pengurutan dan perhitungan
+C3-1,Date/time,season,"Bulan -> musim meteorologi (Des-Feb Winter, dst.)",Q2 membandingkan ADR antar musim; Portugal di belahan bumi utara
+C3-2,Feature construction,lead_time_group,"lead_time -> 6 kelompok (0-7, 8-30, 31-90, 91-180, 181-365, >365)",lead_time sangat miring; kelompok dengan batas mudah dipahami dipakai untuk Q1 (pembatalan)
+C3-3,Filtering,subset menginap,Check-Out & ADR > 0 & ADR tidak kosong -> 73388 baris,ADR dan revenue hanya bermakna untuk tamu yang benar-benar menginap dan membayar; Q1 tetap memakai semua booking
+C3-4,Grouping & aggregation,tabel_batal,groupby hotel x lead_time_group / deposit_type -> jumlah & % batal,Q1: pembatalan per kelompok lead time dan jenis deposit
+C3-4,Grouping & aggregation,"adr_bulan, adr_musim",groupby hotel x bulan / musim -> median ADR,Q2: median dipakai karena ADR miring ke kanan dan outlier dipertahankan
+C3-4,Grouping & aggregation,"rev_segmen, rev_saluran",groupby segmen / saluran -> total revenue,Q3: kontribusi pendapatan per segmen dan saluran
+C3-5,Reshaping,"adr_pivot, adr_panjang","pivot bulan x hotel (+ selisih), lalu melt kembali",Tabel lebar untuk membandingkan hotel per bulan (Q2); bentuk panjang untuk grafik; nilai dicek identik
+C3-6,Sorting & ranking,tabel_revenue,"urutkan revenue menurun, rank (1 = terbesar), porsi %",Q3: segmen dan saluran mana yang paling besar menyumbang pendapatan
