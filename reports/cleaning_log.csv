@@ -1,5 +1,6 @@
 issue_id,tahap,tindakan,kolom,baris_terdampak,perlakuan,alasan
 DQ03,C1 Missing,Impute,country,488,Isi dengan kategori 'UNK',Imputasi modus akurasinya < 50% pada eksperimen terkontrol dan membiaskan tingkat pembatalan PRT; hapus baris membuang booking valid
+DQ04,C1 Missing,Impute,children,4,NaN -> median (0.0),Hanya 4 baris; median tahan terhadap nilai ekstrem dan tetap bilangan bulat
 DQ32,C2-4a,Structure,booking_id,119390,Tambah booking_id (nomor baris),Tidak ada primary key; booking_id dibuat sebelum ada baris yang dihapus agar setiap baris bisa dilacak ke data mentah
 DQ07,C2-4b,Deduplicate (flag),semua kolom,31994,"Flag is_duplicate, dup_group_size","Tidak terbukti entri ganda (pola blok kamar grup); menghapus mengubah tingkat pembatalan 37% -> 27,5%"
 DQ08,C2-4b,Deduplicate (flag),kolom utama booking,6113,Flag is_possible_duplicate,"Bisa kamar berbeda dalam booking yang sama atau entri ganda; perlu pengecekan, tidak dihapus otomatis"
@@ -7,12 +8,11 @@ DQ05,C2-4c,Standardize,meal,1169,'Undefined' -> 'SC',"Readme: Undefined/SC = tan
 DQ11,C2-4c,Standardize,country,3,'TMP' -> 'TLS',TMP adalah kode ISO lama Timor-Leste; kode resmi sekarang TLS
 DQ11,C2-4c,Flag,country,1279,'CN' dipertahankan + flag,"Ambigu: CHN (China) sudah ada dan CAN (Kanada) tidak ada, jadi CN kemungkinan Kanada, tetapi tidak ditebak tanpa konfirmasi sumber"
 DQ06,C2-4c,Correct,"market_segment, distribution_channel",7,'Undefined' -> NaN,Bukan kategori di readme; hanya 7 sel sehingga diperlakukan sebagai missing tersamar
-DQ27,C2-4d,Convert,"reservation_status_date, arrival_date",119390,Teks/3 kolom -> datetime,Tanggal perlu bertipe datetime untuk menghitung lama menginap dan pola musiman (Q2); 0 NaT
+DQ27,C2-4d,Convert,"reservation_status_date, arrival_date",119390,Teks/3 kolom -> datetime (dari Task A),Tanggal perlu bertipe datetime untuk menghitung lama menginap dan pola musiman (Q2); 0 NaT
 DQ13,C2-4e,Correct,adr,2,-> NaN,ADR negatif mustahil; 5400 > 10x ADR valid tertinggi (510)
 DQ15,C2-4e,Correct,"children, babies",3,-> NaN,10 anak / 9-10 bayi untuk 1-2 dewasa mustahil; nilai asli tidak bisa ditebak
 DQ15,C2-4e,Correct,required_car_parking_spaces,2,-> NaN,8 tempat parkir untuk 2 dewasa mustahil; nilai asli tidak bisa ditebak
 DQ14,C2-4e,Remove,"adults, children, babies",180,Hapus baris,"Booking tanpa tamu tidak bermakna dan tidak bisa diperbaiki dari kolom lain; hanya 0,15% baris"
-DQ04,C2-4f,Impute,children,4,NaN asli -> median (0.0),Hanya 4 baris; median tahan terhadap nilai ekstrem dan tetap bilangan bulat
 DQ17,C2-4g,Keep + Flag,no_adult,223,Dipertahankan + flag,"Ada anak/bayi tanpa dewasa tercatat; kemungkinan dewasa tidak diinput, tetapi tidak bisa dibuktikan sehingga tidak diubah"
 DQ16,C2-4g,Keep + Flag,large_group,13,Dipertahankan + flag,"Semua booking Group yang dibatalkan dengan ADR 0 (blok kamar grup); tidak memengaruhi revenue, jadi bukan salah ketik yang perlu dikoreksi"
 DQ18,C2-4g,Keep + Flag,zero_nights,645,Dipertahankan + flag,"Day-use (datang dan pergi di hari yang sama) dengan ADR selalu 0; valid, tetapi dikecualikan dari analisis ADR (Q2)"

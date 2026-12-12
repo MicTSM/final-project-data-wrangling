@@ -25,7 +25,7 @@ DQ23,Konsistensi (tidak ditemukan),"is_canceled, reservation_status",is_canceled
 DQ24,Nilai tidak valid (tidak ditemukan),"lead_time, tanggal",Nilai negatif / pembatalan setelah kedatangan / tanggal tidak valid,"R12 = 0, R13 = 0, R22 = 0 pelanggaran",0,Isu tidak ada,-,Tidak ada tindakan,0.0
 DQ25,Tipe data,"agent, company",ID tersimpan sebagai float,contoh 304.0,119390,Error tipe,Ubah ke teks,Diubah ke string,100.0
 DQ26,Tipe data,children,Float karena NaN; H1 int vs H2 float,contoh 0.0,119390,Error tipe,Isi NaN dengan median lalu ubah ke integer,Diubah ke Int64,100.0
-DQ27,Tipe data,"reservation_status_date, arrival_date_*",Tanggal berupa teks / dipecah 3 kolom,contoh '2015-07-01',119390,Error tipe,Ubah ke datetime; buat arrival_date,Diubah,100.0
+DQ27,Tipe data,"reservation_status_date, arrival_date_*",Tanggal berupa teks / dipecah 3 kolom,contoh '2015-07-01',119390,Error tipe,Ubah ke datetime; buat arrival_date,"Datetime dibuat di Task A (data/interim), dipakai di Task C",100.0
 DQ28,Tipe data,"arrival_date_month, is_canceled, kategori","Bulan teks, biner int, kategori teks",bulan urut alfabet,119390,Error tipe (minor),Ubah ke category/bool,Diubah,100.0
 DQ29,Outlier,adr,ADR ekstrem per hotel x tipe kamar,249 baris (3 x IQR per kelompok),249,Valid tapi tidak biasa,Pertahankan + flag,Dipertahankan + flag,0.209
 DQ30,Outlier,"lead_time, stays, waiting list, previous_*",Nilai hitungan sangat besar,"lead_time 737, malam 69, waiting 391",3148,Valid tapi tidak biasa,Pertahankan,Dipertahankan,2.637

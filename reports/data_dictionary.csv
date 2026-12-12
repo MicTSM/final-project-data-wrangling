@@ -30,4 +30,4 @@ adr,Average Daily Rate (tarif rata-rata per malam),Numerik; nilai negatif perlu 
 required_car_parking_spaces,Jumlah tempat parkir yang diminta,bilangan bulat >= 0 (biasanya 0-3),int64,5,0,"min=0, max=8",Numerik diskrit (hitungan/hari)
 total_of_special_requests,Jumlah permintaan khusus,bilangan bulat >= 0,int64,6,0,"min=0, max=5",Numerik diskrit (hitungan/hari)
 reservation_status,Status akhir booking,"Canceled, Check-Out, No-Show",str,3,0,"Check-Out, Canceled, No-Show",Kategorikal nominal
-reservation_status_date,"Tanggal status terakhir (teks tanggal, bukan double seperti di readme)","tanggal valid, format YYYY-MM-DD",str,926,0,"2015-10-21, 2015-07-06, 2016-11-25, 2015-01-01, 2016-01-18, 2015-07-02, 2016-12-07, 2015-12-18",Tanggal / waktu
+reservation_status_date,Tanggal status terakhir,"tanggal valid, format YYYY-MM-DD",str,926,0,"2015-10-21, 2015-07-06, 2016-11-25, 2015-01-01, 2016-01-18, 2015-07-02, 2016-12-07, 2015-12-18",Tanggal / waktu

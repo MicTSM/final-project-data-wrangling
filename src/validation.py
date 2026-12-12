@@ -1,65 +1,27 @@
 """
-Fungsi bersama untuk Task A, B, dan C.
-Dibuat sekali di sini lalu dipanggil dari notebook, supaya aturan dan rumusnya sama di semua task.
+Fungsi pemeriksaan kualitas data yang dipakai bersama oleh Task B dan Task C,
+supaya aturan dan rumusnya selalu sama di kedua task.
+
+Data yang diperiksa harus sudah punya kolom `arrival_date` dan `status_date` (datetime),
+yang dibuat di Task A dan disimpan di data/interim/hotels_interim.csv.
 
 Cara pakai di notebook (dijalankan dari folder notebooks/):
     import sys
     sys.path.append("../src")
-    from validation import *
+    from validation import cek_aturan, tabel_aturan, ...
 """
-import numpy as np
 import pandas as pd
 
 
-# Daftar nilai resmi
-KOLOM_ASLI = [
-    "hotel", "is_canceled", "lead_time", "arrival_date_year", "arrival_date_month", "arrival_date_week_number",
-    "arrival_date_day_of_month", "stays_in_weekend_nights", "stays_in_week_nights", "adults", "children", "babies",
-    "meal", "country", "market_segment", "distribution_channel", "is_repeated_guest", "previous_cancellations",
-    "previous_bookings_not_canceled", "reserved_room_type", "assigned_room_type", "booking_changes", "deposit_type",
-    "agent", "company", "days_in_waiting_list", "customer_type", "adr", "required_car_parking_spaces",
-    "total_of_special_requests", "reservation_status", "reservation_status_date",
-]
-
-MEAL_RESMI = ["SC", "BB", "HB", "FB"]
-SEGMEN_RESMI = ["Online TA", "Offline TA/TO", "Groups", "Direct", "Corporate", "Complementary", "Aviation"]
-SALURAN_RESMI = ["TA/TO", "Direct", "Corporate", "GDS"]
-BULAN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
-         "November", "December"]
-
-# Kolom untuk mencari duplikat potensial (sama pada kolom utama booking, tapi beda di kolom lain)
-KOLOM_UTAMA = ["hotel", "arrival_date_year", "arrival_date_month", "arrival_date_day_of_month", "lead_time",
-               "stays_in_weekend_nights", "stays_in_week_nights", "adults", "children", "babies", "meal", "country",
-               "market_segment", "reserved_room_type", "deposit_type", "agent", "customer_type"]
-
-
-# Tanggal
-def parse_tanggal(kolom):
-    """Ubah teks tanggal menjadi datetime. Bisa membaca format 2015-07-01 dan 01/07/2015."""
-    if pd.api.types.is_datetime64_any_dtype(kolom):
-        return kolom
-    teks = kolom.astype(str).str.strip()
-    iso = pd.to_datetime(teks, format="%Y-%m-%d", errors="coerce")
-    dmy = pd.to_datetime(teks, format="%d/%m/%Y", errors="coerce")
-    return iso.fillna(dmy)
-
-
-def buat_tanggal_kedatangan(df):
-    """Gabungkan kolom tahun, bulan, dan tanggal kedatangan menjadi satu datetime."""
-    teks = (df["arrival_date_year"].astype(str) + "-" + df["arrival_date_month"].astype(str) + "-"
-            + df["arrival_date_day_of_month"].astype(str))
-    return pd.to_datetime(teks, format="%Y-%B-%d", errors="coerce")
-
-
 # Duplikat dan outlier
-def duplikat_eksak(df):
-    """True untuk baris yang sama persis dengan baris sebelumnya (kemunculan pertama = False)."""
-    return df[KOLOM_ASLI].duplicated()
+def duplikat_eksak(df, kolom_asli):
+    """True untuk baris yang sama persis (di semua kolom asli) dengan baris sebelumnya."""
+    return df[kolom_asli].duplicated()
 
 
-def duplikat_potensial(df):
-    """True untuk baris yang sama pada KOLOM_UTAMA tetapi bukan duplikat eksak."""
-    return df[KOLOM_UTAMA].duplicated() & ~duplikat_eksak(df)
+def duplikat_potensial(df, kolom_asli, kolom_utama):
+    """True untuk baris yang sama pada kolom_utama tetapi bukan duplikat eksak."""
+    return df[kolom_utama].duplicated() & ~duplikat_eksak(df, kolom_asli)
 
 
 def outlier_adr(df, k=3):
@@ -103,25 +65,27 @@ DAFTAR_ATURAN = {
 }
 
 
-def cek_aturan(df):
+def cek_aturan(df, kolom_asli):
     """
     Jalankan semua aturan pada data (mentah atau bersih).
     Hasil: dict {kode aturan: Series True/False}, True = baris melanggar.
     """
+    # teks memakai tipe object + fillna("") supaya tidak ada nilai NA yang membuat & dan | error di pandas versi lama
     is_canceled = df["is_canceled"].astype(int)
     status = df["reservation_status"].astype(str)
     meal = df["meal"].astype(str)
-    country = df["country"].astype("string")
-    segmen = df["market_segment"].astype("string")
-    saluran = df["distribution_channel"].astype("string")
+    country = df["country"].astype(object)
+    kode_negara = country.fillna("").astype(str)
+    segmen = df["market_segment"].astype(object)
+    saluran = df["distribution_channel"].astype(object)
 
     adults = df["adults"]
     children = df["children"].astype(float)
     babies = df["babies"].astype(float)
     tamu = adults + children.fillna(0) + babies.fillna(0)
     malam = df["stays_in_weekend_nights"] + df["stays_in_week_nights"]
-    datang = buat_tanggal_kedatangan(df)
-    tgl_status = parse_tanggal(df["reservation_status_date"])
+    datang = df["arrival_date"]           # dibuat di Task A
+    tgl_status = df["status_date"]        # dibuat di Task A
     pulang = datang + pd.to_timedelta(malam, unit="D")
 
     aturan = {
@@ -140,22 +104,23 @@ def cek_aturan(df):
         "R13": df["lead_time"] < 0,
         "R14": (df["is_repeated_guest"].astype(int) == 1)
                & (df["previous_cancellations"] + df["previous_bookings_not_canceled"] == 0),
-        "R15": ~meal.isin(MEAL_RESMI),
-        "R16": segmen.notna() & ~segmen.isin(SEGMEN_RESMI),
-        "R17": saluran.notna() & ~saluran.isin(SALURAN_RESMI),
-        "R18": country.notna() & ((country.str.len() != 3) | (country == "TMP")),
+        "R15": ~meal.isin(["SC", "BB", "HB", "FB"]),
+        "R16": segmen.notna() & ~segmen.isin(["Online TA", "Offline TA/TO", "Groups", "Direct", "Corporate",
+                                              "Complementary", "Aviation"]),
+        "R17": saluran.notna() & ~saluran.isin(["TA/TO", "Direct", "Corporate", "GDS"]),
+        "R18": country.notna() & ((kode_negara.str.len() != 3) | (kode_negara == "TMP")),
         "R19": country.isna(),
         "R20": df["children"].isna(),
-        "R21": duplikat_eksak(df),
+        "R21": duplikat_eksak(df, kolom_asli),
         "R22": datang.isna() | tgl_status.isna(),
     }
     # NaN dianggap tidak melanggar
     return {kode: pd.Series(hasil).fillna(False).astype(bool) for kode, hasil in aturan.items()}
 
 
-def tabel_aturan(df):
+def tabel_aturan(df, kolom_asli):
     """Ringkasan jumlah pelanggaran per aturan."""
-    hasil = cek_aturan(df)
+    hasil = cek_aturan(df, kolom_asli)
     baris = []
     for kode, (jenis, keterangan) in DAFTAR_ATURAN.items():
         baris.append([kode, jenis, keterangan, int(hasil[kode].sum())])
@@ -163,7 +128,7 @@ def tabel_aturan(df):
 
 
 # Indikator kualitas data
-def hitung_indikator(df):
+def hitung_indikator(df, kolom_asli):
     """
     Lima indikator kualitas (%).
     - Completeness : 1 - (sel kosong + 'Undefined' + country 'UNK') / total sel.
@@ -173,10 +138,10 @@ def hitung_indikator(df):
     - Consistency  : % baris tanpa inkonsistensi antar kolom (R10, R11)
     - Conformity   : % nilai meal/segmen/saluran/negara yang sesuai daftar resmi
     """
-    aturan = cek_aturan(df)
-    d = df[[k for k in KOLOM_ASLI if k not in ["agent", "company"]]].copy()
+    aturan = cek_aturan(df, kolom_asli)
+    d = df[[k for k in kolom_asli if k not in ["agent", "company"]]].copy()
     for col in ["meal", "country", "market_segment", "distribution_channel"]:
-        d[col] = d[col].astype("string")
+        d[col] = d[col].astype(object)
 
     hilang = d.isna().sum().sum() + (d == "Undefined").sum().sum() + (d["country"] == "UNK").sum()
     completeness = 1 - hilang / d.size
@@ -189,10 +154,11 @@ def hitung_indikator(df):
     tidak_konsisten = aturan["R10"] | aturan["R11"]
     consistency = 1 - tidak_konsisten.mean()
 
-    country = d["country"]
-    sesuai = (d["meal"].isin(MEAL_RESMI).sum()
-              + d["market_segment"].isin(SEGMEN_RESMI).sum()
-              + d["distribution_channel"].isin(SALURAN_RESMI).sum()
+    country = d["country"].fillna("").astype(str)
+    sesuai = (d["meal"].isin(["SC", "BB", "HB", "FB"]).sum()
+              + d["market_segment"].isin(["Online TA", "Offline TA/TO", "Groups", "Direct", "Corporate",
+                                          "Complementary", "Aviation"]).sum()
+              + d["distribution_channel"].isin(["TA/TO", "Direct", "Corporate", "GDS"]).sum()
               + ((country.str.len() == 3) & ~country.isin(["TMP", "UNK"])).sum())
     conformity = sesuai / (4 * len(d))
 

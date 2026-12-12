@@ -2,7 +2,6 @@
 
 Dataset: hotels.csv (= H1.csv + H2.csv, divalidasi di Task A), 119390 booking x 32 variabel.
 Diperiksa 7 kategori isu dan 22 aturan; 34 isu dicatat di quality_issue_log.csv.
-Perlakuan diterapkan di Task C; bagian ini hanya penilaian.
 
 ## Indikator kualitas data mentah
 - Completeness : 99.95% (tanpa agent dan company)
