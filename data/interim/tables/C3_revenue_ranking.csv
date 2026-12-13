@@ -1,0 +1,12 @@
+variabel,kelompok,n_menginap,revenue_total,adr_median,peringkat,porsi_pct
+market_segment,Online TA,35370,13707139.0,107.95,1,52.7
+market_segment,Offline TA/TO,15614,5659292.0,81.0,2,21.8
+market_segment,Direct,10458,4097842.0,105.0,3,15.8
+market_segment,Groups,7484,1869130.0,73.33,4,7.2
+market_segment,Corporate,4224,577892.0,65.0,5,2.2
+market_segment,Aviation,180,70868.0,95.0,6,0.3
+market_segment,Complementary,58,4813.0,20.0,7,0.0
+distribution_channel,TA/TO,56824,20802010.0,95.0,1,80.0
+distribution_channel,Direct,11376,4323529.0,99.24,2,16.6
+distribution_channel,Corporate,5035,827865.0,65.0,3,3.2
+distribution_channel,GDS,152,33008.0,113.5,4,0.1
