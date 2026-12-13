@@ -1,7 +1,7 @@
 # Keputusan Metodologis - Hotel Booking Demand
 
 Ringkasan keputusan penting dari Task A sampai Task C. Setiap baris merujuk ke tempat buktinya; rincian per tindakan ada di log
-(`quality_issue_log.csv`, `cleaning_log.csv`, `transformation_log.csv`, `integration_log.csv`) dan tidak disalin ulang di sini.
+(`quality_issue_log.csv`, serta `logs/cleaning_log.csv`, `logs/transformation_log.csv`, `logs/integration_log.csv`) dan tidak disalin ulang di sini.
 
 ## Sumber data dan struktur
 
@@ -37,7 +37,8 @@ Ringkasan keputusan penting dari Task A sampai Task C. Setiap baris merujuk ke t
 | Harga dan revenue hanya dari subset `menginap` (Check-Out, ADR > 0) | semua booking / termasuk ADR 0 | Booking batal dan ADR 0 bukan harga yang benar-benar dibayar; efek ADR 0 diuji di C5 (median bergeser maks. 2) | C3-3; C5 |
 | Encoding dan scaling tidak dipakai | one-hot, min-max | Tidak ada model prediktif; analisis deskriptif butuh label dan satuan asli | C3 |
 | Tabel turunan `daily_demand` + `daily_price` (per hotel x tanggal) diintegrasikan | tabel per agent / per country | Keduanya berhubungan langsung (grain sama) dan menjawab Q2: apakah harga naik saat hotel ramai | C4; `integration_log.csv` |
-| Dataset akhir disusun dari file tiap tahap lewat `booking_id` | menyimpan satu dataset besar per tahap | Setiap tahap terpisah dan bisa dilacak; file per tahap kecil | Penyusunan Dataset Akhir (notebook 03) |
+| Hasil tiap tahap disimpan di variabel (`hotels_clean`, `hotels_transform`, `hotels_integration`), lalu digabung lewat `booking_id` | menyimpan file CSV per tahap | Hanya dipakai di notebook 03, jadi tidak perlu disimpan; dataset akhir tetap divalidasi saat digabung | Penyusunan Dataset Akhir (notebook 03) |
+| Kode cleaning dan transformasi ditulis sebagai fungsi di `src/cleaning.py` dan `src/transformation.py`; notebook memanggilnya | kode langsung di sel notebook | Bisa dipakai ulang; daftar kolom tetap ditulis di notebook dan dikirim sebagai argumen | `src/` |
 
 ## Sensitivity analysis (C5)
 
@@ -46,4 +47,4 @@ Ringkasan keputusan penting dari Task A sampai Task C. Setiap baris merujuk ke t
 | Duplikat dipertahankan vs dibuang | Pembatalan lead time > 365 hari 67,7% -> 40,8%; City Hotel 41,8% -> 30,1% | Q1 **sensitif**: arah sama, besarnya efek bergantung pada duplikat; dilaporkan di Task E |
 | ADR = 0 tidak dihitung vs dihitung | Median ADR bergeser paling banyak 2 euro, pola musim tetap | Q2 **kuat** |
 
-Rincian angka: `reports/C5_sensitivity.csv`.
+Rincian angka: `reports/results/sensitivity.csv`.
