@@ -1,0 +1,7 @@
+check_id,kategori,pemeriksaan,status,detail
+V1,Kelengkapan kolom,Semua 58 kolom dataset akhir dan 7 kolom daily_summary tersedia,PASS,Utama: 58 kolom (hilang 0); daily_summary: 7 kolom (hilang 0)
+V2,Tipe data,"Kolom tanggal, boolean, integer, ID string, dan kategori terurut sesuai skema",PASS,Semua grup tipe sesuai
+V3,Batasan domain,"Nol pelanggaran error asli (R1-R5), kategori domain (R15-R17), dan tanggal (R22)",PASS,0 pelanggaran di 9 aturan wajib
+V4,Keunikan identifier,"booking_id unik tanpa null; kunci (hotel, arrival_date) di daily_summary unik",PASS,booking_id unik=119210/119210; duplikat kunci daily_summary=0
+V5,Variabel turunan,"total_nights, total_guests, booking_date, bulan, flags, dan revenue konsisten",PASS,6 kelompok variabel turunan konsisten
+V6,Integritas integrasi,Jumlah baris (119.390 - 180 = 119.210) dan hasil merge daily_summary cocok,PASS,"Baris=119210, total daily_summary=119210, merge cocok=True"
