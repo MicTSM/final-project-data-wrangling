@@ -3,7 +3,7 @@ Fungsi pemeriksaan kualitas data yang dipakai bersama oleh Task B dan Task C,
 supaya aturan dan rumusnya selalu sama di kedua task.
 
 Data yang diperiksa harus sudah punya kolom `arrival_date` dan `status_date` (datetime),
-yang dibuat di Task A dan disimpan di data/interim/hotels_interim.csv.
+yang dibuat di Task A dan disimpan di data/interim/hotels_parsed_dates.csv.
 
 Cara pakai di notebook (dijalankan dari folder notebooks/):
     import sys
