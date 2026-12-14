@@ -128,6 +128,16 @@ Uniqueness tetap karena duplikat sengaja dipertahankan karena berpengaruh terhad
 |---|---|---|
 | (diisi) | (diisi) | (diisi) |
 
+## Pengungkapan Penggunaan AI (AI Disclosure)
+
+Sesuai ketentuan pengungkapan alat bantu AI pada panduan proyek akhir, tim menggunakan asisten AI generatif secara terbatas dan terkendali pada bagian teknis berikut:
+* Membantu menyusun kode validasi dataset, parsing tanggal, 22 aturan validasi, log isu kualitas
+* Menyusun strategi eksperimen missingness terkontrol, membuat kode `cleaning_log` dan kode sesuai langka-langkah cleaning yang diminta.
+* Mengusulkan desain integrasi (`daily_demand` + `daily_price`), dan sensitivity analysis serta menulis kode
+* Penulisan dan penyusunan struktur kode modul validasi otomatis dan pipeline reproduktibilitas (`src/validation.py` bagian Task D dan `src/pipeline.py`).
+* Pembuatan serta penyesuaian tata letak grafik `matplotlib` untuk visualisasi validasi, EDA, dan diagram alur.
+* Penyusunan kerangka dan penyuntingan redaksi dokumentasi (`reports/final_report.md`, draf `README.md`, dan narasi `notebooks/05_kaggle_publication.ipynb`).
+
 ## Publikasi Kaggle (Kaggle Publication)
 
 Link Kaggle Notebook: (ditambahkan setelah notebook dipublikasikan di Task F)
